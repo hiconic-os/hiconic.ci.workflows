@@ -71,6 +71,10 @@ jobs:
 
       DEVROCK_REPOSITORY_CONFIGURATION: ${{ github.workspace }}/git-repo/repository-configuration-ci.yaml
 
+      # Stable across hc-build steps; separate workflow runs, attempts and matrix jobs.
+      # Old SDKs ignore this optional variable; newer MC clients use it as freshness scope.
+      DEVROCK_RESOLUTION_SCOPE: "${{ github.repository }}:${{ github.run_id }}:${{ github.run_attempt }}:${{ github.job }}:${{ strategy.job-index || 0 }}"
+
       DEVROCK_PIPELINE_EXTERNAL_SEQUENCING: true
       DEVROCK_PIPELINE_CANDIDATE_INSTALL: false
 
