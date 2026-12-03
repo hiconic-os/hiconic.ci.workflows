@@ -145,6 +145,8 @@ jobs:
       # fast-forwarded to inputs.checkout-ref
       - name: Analyze Codebase
         id: analyze-codebase
+        env:
+          HC_COMMENT_INPUT: ${{ inputs.comment-input }}
         run: |
           hc-build initialize-exchange ${{ env.HC_BUILD_OPTIONS }}
 
@@ -154,7 +156,7 @@ jobs:
             echo '{requestLabelMappings: [{request: "PublishArtifacts", label: "published", color: "5319E7"}]}' > .step-exchange/git-hub-notification-mapping.yaml
           fi
 
-          hc-build enrich-exchange-context --commentInput "${{ inputs.comment-input }}" ${{ env.HC_BUILD_OPTIONS }}
+          hc-build enrich-exchange-context --commentInput "$HC_COMMENT_INPUT" ${{ env.HC_BUILD_OPTIONS }}
           hc-build analyze-codebase ${{ inputs.analyze-codebase-opts }} ${{ env.HC_BUILD_OPTIONS }}
 
           hasNpm=$(hc-build read-from-exchange-context --type devrock.cicd.model.api.data.CodebaseSummary --property hasNpmBuild : options --response stdout --protocol none)
